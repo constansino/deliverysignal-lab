@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeliverySignal Lab</title>
+    <meta
+      name="description"
+      content="DeliverySignal Lab turns scattered delivery updates into an active delivery lane, a hold queue, a risk note, and a forwardable progress message."
+    />
+    <meta property="og:title" content="DeliverySignal Lab" />
+    <meta
+      property="og:description"
+      content="Compress noisy delivery updates into one clean execution signal."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shape shape-a"></div>
+    <div class="shape shape-b"></div>
+    <main class="page">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Delivery clarity for freelancers and lean teams</p>
+          <h1>DeliverySignal Lab</h1>
+          <p class="hero-text">
+            Turn a messy delivery update into one active lane, a hold queue, a
+            risk summary, and a client-safe message that explains what moves now
+            and what waits.
+          </p>
+        </div>
+        <div class="hero-side">
+          <p class="mini-label">Useful for</p>
+          <ul>
+            <li>weekly client delivery updates</li>
+            <li>retainer work with too many parallel asks</li>
+            <li>operators protecting execution quality</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="panel input-panel">
+          <div class="section-head">
+            <h2>Input</h2>
+            <p>Describe the work, the current queue, and what outcome matters most.</p>
+          </div>
+
+          <form id="signalForm">
+            <label>
+              Project or account
+              <input
+                id="project"
+                name="project"
+                type="text"
+                placeholder="Launch support retainer"
+              />
+            </label>
+
+            <label>
+              Delivery goal
+              <input
+                id="goal"
+                name="goal"
+                type="text"
+                placeholder="Ship the highest-impact launch assets this week"
+              />
+            </label>
+
+            <label>
+              Current work queue
+              <textarea
+                id="items"
+                name="items"
+                rows="6"
+                placeholder="Finalize landing page hero&#10;Approve ad copy&#10;Resize social images&#10;Check analytics tags&#10;Polish internal notes"
+              ></textarea>
+            </label>
+
+            <label>
+              Main constraint
+              <input
+                id="constraint"
+                name="constraint"
+                type="text"
+                placeholder="Only one review window remains before launch"
+              />
+            </label>
+
+            <label>
+              Risk if delivery stays spread out
+              <input
+                id="risk"
+                name="risk"
+                type="text"
+                placeholder="Launch slips and low-value tasks eat execution time"
+              />
+            </label>
+
+            <div class="actions">
+              <button type="submit">Build Delivery Signal</button>
+              <button type="button" id="sampleBtn" class="ghost">Load Sample</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="section-head">
+            <h2>Output</h2>
+            <p>Copy these blocks into email, Slack, Notion, or a delivery memo.</p>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>Active Delivery Lane</h3>
+                <button data-copy="lane">Copy</button>
+              </div>
+              <pre id="lane"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Hold Queue</h3>
+                <button data-copy="hold">Copy</button>
+              </div>
+              <pre id="hold"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Risk Summary</h3>
+                <button data-copy="riskSummary">Copy</button>
+              </div>
+              <pre id="riskSummary"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Progress Message</h3>
+                <button data-copy="message">Copy</button>
+              </div>
+              <pre id="message"></pre>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="panel footer">
+        <div>
+          <p class="mini-label">Crypto payout wallet</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" class="ghost">Copy Wallet</button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
